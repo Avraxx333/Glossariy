@@ -1,14 +1,37 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183c37"><title>Методика — глоссарий методов Python</title><meta name="description" content="Методы строк и списков для начинающих. Поиск по задаче, примеры Python и результаты вызовов.">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183c37"><title>Методика — глоссарий Python</title><meta name="description" content="Методы строк и списков, функции random и math для начинающих. Поиск по задаче, примеры Python и результаты вызовов.">
 <style>
 :root{--ink:#172e29;--pine:#183c37;--paper:#f8f8f2;--line:#cbd2c7;--muted:#52645b;--lime:#d8f786;--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-family:Arial,'Helvetica Neue',sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.2em}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #977219;outline-offset:3px}.wrap{max-width:1220px;margin:auto;padding:0 clamp(18px,4vw,60px)}header{border-bottom:1px solid var(--line);background:#fff}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}header .wrap{height:66px}.brand{display:inline-flex;align-items:center;gap:11px;font-size:22px;font-weight:780;letter-spacing:-1px;text-decoration:none}.logo{font:700 17px var(--mono);letter-spacing:-1px;display:grid;place-items:center;width:39px;height:34px;background:var(--pine);color:var(--lime);border-radius:8px}.external{font-size:14px;font-weight:600;text-decoration:none}.external:hover,footer a:hover{text-decoration:underline}.hero{background:#e8efd9;border-bottom:1px solid #c7d1bc}.hero .wrap{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:28px;min-height:290px;padding-top:28px;padding-bottom:28px}.topic{font:600 12px var(--mono);letter-spacing:.1em;color:#385748;text-transform:uppercase;display:flex;align-items:center;gap:9px}.topic:before{content:'';width:25px;height:3px;background:#466c53}h1{font-size:clamp(43px,5.3vw,74px);line-height:1;letter-spacing:-.065em;margin:19px 0 15px}h1 span{display:block;color:#426b4c}.intro{font-size:16px;line-height:1.55;max-width:490px;margin:0;color:#3d5045}.figure{position:relative;display:grid;place-items:center;min-height:205px;background-image:radial-gradient(#9fb59b 1px,transparent 1px);background-size:13px 13px;border-radius:20px}.terminal{width:min(84%,360px);border:1px solid #253e32;background:#153b34;border-radius:12px;box-shadow:8px 8px 0 #c0d29e;transform:rotate(-2deg);color:#f3f5e6;overflow:hidden}.bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #436158;padding:9px 16px;font:12px var(--mono);color:#d1dfcc}.dots{display:flex;gap:5px}.dots i{display:block;width:6px;height:6px;border-radius:50%;background:#c9e39c}.dots i:nth-child(2){opacity:.65}.dots i:nth-child(3){opacity:.4}.demo{padding:17px 18px;font:clamp(13px,1.4vw,18px)/1.7 var(--mono)}.demo b{color:#d6f397;font-weight:500}.demo samp{display:block;color:#c5dfbd;font:inherit}.content{display:grid;grid-template-columns:218px minmax(0,1fr);gap:clamp(25px,4.2vw,65px);padding-top:36px;padding-bottom:54px}.side{align-self:start;position:sticky;top:20px}.side h2,.searchlabel{display:block;margin:0 0 12px;font-size:14px;font-weight:700}.types{display:grid;gap:5px}.types button{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid transparent;text-align:left;border-radius:8px;padding:11px;font-size:15px}.types button[aria-pressed=true]{background:var(--pine);color:#fff}.types button:hover:not([aria-pressed=true]){background:#e8ece2}.count{margin-left:auto;font:12px var(--mono);opacity:.85}.sym{font:700 12px var(--mono);width:29px;height:22px;display:grid;place-items:center;background:#e4eadc;color:#304935;border-radius:4px}.types button[aria-pressed=true] .sym{background:#466951;color:var(--lime)}.help{margin-top:27px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted);line-height:1.6}.help summary{font-weight:bold;cursor:pointer;color:var(--ink)}code,pre{font-family:var(--mono)}.help code{overflow-wrap:anywhere}.catalog h2{margin:0 0 17px;font-size:30px;letter-spacing:-1.3px}.controls{display:flex;gap:9px}.searchbox{position:relative;flex:1;min-width:0}.searchbox:before{position:absolute;content:'';border:1.8px solid #56695b;border-radius:50%;width:11px;height:11px;top:14px;left:15px;pointer-events:none}.searchbox:after{position:absolute;content:'';background:#56695b;width:7px;height:2px;transform:rotate(45deg);top:27px;left:25px;pointer-events:none}.controls input,.controls select{width:100%;height:44px;background:white;border:1px solid #aeb9aa;border-radius:7px;font-size:14px}.controls input{padding:0 10px 0 40px}.controls select{width:175px;padding:0 9px}.meta{margin:13px 0;color:var(--muted);font:12px var(--mono)}.card{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:9px}.card[open]{border-color:#9bb295}.card>summary{list-style:none;padding:17px 19px;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}.card>summary::-webkit-details-marker{display:none}.method{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.method strong{font:700 20px var(--mono);letter-spacing:-1px}.badge{background:#ecf0e2;border-radius:4px;padding:3px 6px;font:11px var(--mono);color:#466347}.badge.list{color:#664a75;background:#f1e9f4}.short{display:block;font-size:14px;line-height:1.55;color:#42564a;margin-top:5px}.toggle{grid-column:2;grid-row:1 / 3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f0f3eb}.toggle:before{content:'+';font:20px var(--mono)}[open]>.cardhead .toggle:before{content:'−'}.body{padding:0 19px 18px}.signature{border-top:1px solid #dfe5da;padding:13px 0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.signature code{font-size:13px;overflow-wrap:anywhere}.signature small{font-size:12px;color:var(--muted)}.example{background:#1c342f;color:#f5f7ef;border-radius:7px;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}.pane{min-width:0;padding:13px 14px}.pane+.pane{border-left:1px solid #496058}.pane label,.pane .label{font:11px var(--mono);color:#c3d0c3}.pane pre{font-size:13px;line-height:1.6;margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.out pre{color:#dbf4a6}.tip{font-size:14px;line-height:1.6;color:#415449;margin:12px 0 0}.tip strong{color:var(--ink)}.empty{border:1px dashed var(--line);padding:24px;border-radius:8px}.empty button{display:block;margin-top:12px;border:1px solid #9cad99;background:white;padding:8px;border-radius:6px}footer{border-top:1px solid var(--line);color:#4b5c51;font-size:13px}footer .wrap{padding-top:20px;padding-bottom:20px;flex-wrap:wrap}footer nav{display:flex;gap:18px;flex-wrap:wrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
 @media(max-width:800px){.hero .wrap{grid-template-columns:1.1fr 1fr}.content{grid-template-columns:163px minmax(0,1fr);gap:20px}.controls select{width:140px}.example{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid #496058}}
 @media(max-width:640px){header .wrap{height:55px}.hero .wrap{grid-template-columns:1fr;gap:18px;min-height:0;padding-top:24px;padding-bottom:22px}h1{margin:12px 0;font-size:42px}h1 span{display:inline}.figure{display:none}.intro{font-size:15px}.content{display:block;padding-top:22px}.side{position:static}.types{display:flex;flex-wrap:wrap}.types button{font-size:13px;padding:8px;gap:5px;border-color:var(--line)}.sym{display:none}.help{margin:12px 0 19px;padding:0;border:0}.side h2{display:none}.catalog h2{font-size:26px}.controls{flex-wrap:wrap}.controls .searchbox{flex-basis:100%}.controls select{width:100%}.card>summary{padding:15px}.body{padding:0 15px 15px}.external{font-size:13px}.brand{font-size:20px}}
+
+.badge.random {background:#fff1cf;color:#7a4918}
+.badge.math {background:#e5eff8;color:#234e74}
+.method strong {overflow-wrap:anywhere}
+.types button[data-kind=math] .sym {font-size:17px}
+.types button[data-kind=random] .sym {font-size:18px}
+.types button[data-kind=math],.types button[data-kind=random] {font-family:var(--mono)}
+.module-note {margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--muted)}
+.module-note code {color:var(--ink);font-weight:bold}
+.card .pane pre {tab-size:4}
+@media(min-width:641px) and (max-width:800px) {
+  .types button {padding:9px 7px;gap:6px;font-size:14px}
+}
+@media(max-width:640px) {
+  .types {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .types button:first-child {grid-column:1 / -1}
+  .types button {font-size:14px;padding:9px 12px}
+  .method strong {font-size:17px}
+  .card>summary {grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-height:650px) { .side {position:static} }
 </style></head>
 <body><header><div class="wrap"><a class="brand" href="#top"><span class="logo">.py</span>Методика</a><a class="external" href="https://stepik.org/course/58852">Курс на Stepik ↗</a></div></header>
-<main id="top"><section class="hero"><div class="wrap"><div><div class="topic">Поколение Python</div><h1>Глоссарий <span>методов</span></h1><p class="intro">Справочник по строкам и спискам для начинающих. Найди метод по задаче и посмотри, что вернёт Python.</p></div><div class="figure" aria-label="Пример работы метода split"><div class="terminal"><div class="bar"><span>Python 3</span><span class="dots"><i></i><i></i><i></i></span></div><div class="demo"><b>&gt;&gt;&gt;</b> "чай,кофе".split(",")<samp>['чай', 'кофе']</samp></div></div></div></div></section>
-<div class="wrap content"><aside class="side"><h2>Тип данных</h2><nav class="types" aria-label="Тип данных"><button type="button" data-kind="all" aria-pressed="true"><span class="sym" aria-hidden="true">{ }</span>Все методы<span class="count">37</span></button><button type="button" data-kind="str" aria-pressed="false"><span class="sym" aria-hidden="true">Aa</span>Строки<span class="count">26</span></button><button type="button" data-kind="list" aria-pressed="false"><span class="sym" aria-hidden="true">[ ]</span>Списки<span class="count">11</span></button></nav><details class="help"><summary>Как читать карточку</summary><p>Метод вызывают у объекта через точку. В записи <code>text.split(",")</code> строка <code>text</code> — объект, а запятая в кавычках — аргумент.</p><p>В сигнатуре квадратные скобки обозначают необязательные аргументы. Звёздочка перед параметрами <code>sort()</code> означает, что их передают по имени.</p><p><code>bool</code> означает ответ <code>True</code> или <code>False</code>. <code>None</code> у методов списка означает, что метод выполнил действие и вернул специальное пустое значение.</p></details></aside>
-<section class="catalog" aria-labelledby="catalog"><h2 id="catalog">Каталог методов</h2><div class="controls"><div class="searchbox"><label for="q" class="sr">Поиск по названию или задаче</label><input id="q" type="search" placeholder="Найти метод или задачу…" autocomplete="off"></div><label class="sr" for="group">Группа методов</label><select id="group"><option value="">Все задачи</option><option>Добавление</option><option>Замена и очистка</option><option>Копирование</option><option>Поиск и подсчёт</option><option>Порядок</option><option>Проверки</option><option>Разбиение и сборка</option><option>Регистр</option><option>Удаление</option><option>Форматирование</option></select></div><p class="meta" role="status" id="status">Найдено методов: 37</p><div id="cards"><details class="card" open data-kind="str" data-fullname="str.split()" data-group="Разбиение и сборка" data-words="разделить разбить слова"><summary class="cardhead"><span class="method"><strong>split()</strong><span class="badge str">str</span></span><span class="short">Разбивает строку на части и собирает их в список.</span><span class="toggle" aria-hidden="true"></span></summary><div class="body"><div class="signature"><code>text.split(sep=None, maxsplit=-1)</code><small>→ list</small></div><div class="example"><div class="pane"><span class="label">Пример · Python</span><pre><code>print(&quot;чай,кофе,вода&quot;.split(&quot;,&quot;))</code></pre></div><div class="pane out"><span class="label">Вывод</span><pre>[&#x27;чай&#x27;, &#x27;кофе&#x27;, &#x27;вода&#x27;]</pre></div></div><p class="tip"><strong>На заметку.</strong> Без аргументов разбивает по группам пробельных символов. С явным разделителем две запятые подряд дадут между ними пустую строку. maxsplit ограничивает число разбиений.</p></div></details>
+<main id="top"><section class="hero"><div class="wrap"><div><div class="topic">Поколение Python</div><h1>Глоссарий <span>Python</span></h1><p class="intro">Строки, списки и модули random и math. Ищи по названию или задаче и разбирай примеры кода.</p></div><div class="figure" aria-label="Пример работы метода split"><div class="terminal"><div class="bar"><span>Python 3</span><span class="dots"><i></i><i></i><i></i></span></div><div class="demo"><b>&gt;&gt;&gt;</b> "чай,кофе".split(",")<samp>['чай', 'кофе']</samp></div></div></div></div></section>
+<div class="wrap content"><aside class="side"><h2>Разделы</h2><nav class="types" aria-label="Разделы"><button type="button" data-kind="all" aria-pressed="true"><span class="sym" aria-hidden="true">{ }</span>Все разделы<span class="count">76</span></button><button type="button" data-kind="str" aria-pressed="false"><span class="sym" aria-hidden="true">Aa</span>Строки<span class="count">26</span></button><button type="button" data-kind="list" aria-pressed="false"><span class="sym" aria-hidden="true">[ ]</span>Списки<span class="count">11</span></button><button type="button" data-kind="random" aria-pressed="false"><span class="sym" aria-hidden="true">⚄</span>random<span class="count">9</span></button><button type="button" data-kind="math" aria-pressed="false"><span class="sym" aria-hidden="true">π</span>math<span class="count">30</span></button></nav><details class="help"><summary>Как читать карточку</summary><p>Метод вызывают у объекта через точку. В записи <code>text.split(",")</code> строка <code>text</code> — объект, а запятая в кавычках — аргумент.</p><p>Для функций модуля сначала напиши <code>import math</code> или <code>import random</code>. Затем вызови функцию, например <code>math.sqrt(9)</code>. Константы вроде <code>math.pi</code> пишутся без скобок.</p><p>В сигнатуре квадратные скобки обозначают необязательные аргументы. Звёздочка перед параметрами <code>sort()</code> означает, что их передают по имени.</p><p><code>bool</code> означает ответ <code>True</code> или <code>False</code>. <code>None</code> у методов списка означает, что метод выполнил действие и вернул специальное пустое значение.</p></details></aside>
+<section class="catalog" aria-labelledby="catalog"><h2 id="catalog">Каталог</h2><p class="module-note" id="random-note" hidden>Подключи модуль командой <code>import random</code>. При новом запуске случайный результат может измениться.</p>
+<p class="module-note" id="math-note" hidden>Начни с <code>import math</code>. Для вызова функции нужны скобки, как в <code>math.sqrt(9)</code>. Для константы достаточно имени, например <code>math.pi</code>.</p>
+<div class="controls"><div class="searchbox"><label for="q" class="sr">Поиск по названию или задаче</label><input id="q" type="search" placeholder="Название или задача…" autocomplete="off"></div><label class="sr" for="group">Вид задачи</label><select id="group"><option value="">Все задачи</option><option>Геометрия и углы</option><option>Добавление</option><option>Замена и очистка</option><option>Константы</option><option>Копирование</option><option>Корни и степени</option><option>Логарифмы</option><option>Округление и модуль</option><option>Повторяемость</option><option>Поиск и подсчёт</option><option>Порядок</option><option>Проверки</option><option>Разбиение и сборка</option><option>Регистр</option><option>Случайные числа</option><option>Случайный выбор</option><option>Сравнение чисел</option><option>Тригонометрия</option><option>Удаление</option><option>Форматирование</option><option>Целые числа и комбинаторика</option></select></div><p class="meta" role="status" id="status">Найдено карточек: 76</p><div id="cards"><details class="card" open data-kind="str" data-fullname="str.split()" data-group="Разбиение и сборка" data-words="разделить разбить слова"><summary class="cardhead"><span class="method"><strong>split()</strong><span class="badge str">str</span></span><span class="short">Разбивает строку на части и собирает их в список.</span><span class="toggle" aria-hidden="true"></span></summary><div class="body"><div class="signature"><code>text.split(sep=None, maxsplit=-1)</code><small>→ list</small></div><div class="example"><div class="pane"><span class="label">Пример · Python</span><pre><code>print(&quot;чай,кофе,вода&quot;.split(&quot;,&quot;))</code></pre></div><div class="pane out"><span class="label">Вывод</span><pre>[&#x27;чай&#x27;, &#x27;кофе&#x27;, &#x27;вода&#x27;]</pre></div></div><p class="tip"><strong>На заметку.</strong> Без аргументов разбивает по группам пробельных символов. С явным разделителем две запятые подряд дадут между ними пустую строку. maxsplit ограничивает число разбиений.</p></div></details>
 <details class="card" data-kind="str" data-fullname="str.join()" data-group="Разбиение и сборка" data-words="склеить объединить собрать"><summary class="cardhead"><span class="method"><strong>join()</strong><span class="badge str">str</span></span><span class="short">Соединяет строки, вставляя между ними разделитель.</span><span class="toggle" aria-hidden="true"></span></summary><div class="body"><div class="signature"><code>text.join(iterable)</code><small>→ str</small></div><div class="example"><div class="pane"><span class="label">Пример · Python</span><pre><code>print(&quot;,&quot;.join([&quot;чай&quot;, &quot;кофе&quot;, &quot;вода&quot;]))</code></pre></div><div class="pane out"><span class="label">Вывод</span><pre>чай,кофе,вода</pre></div></div><p class="tip"><strong>На заметку.</strong> Метод вызывают у разделителя. Каждый элемент должен быть строкой. Числа можно заранее перевести в строки с помощью str().</p></div></details>
 <details class="card" data-kind="str" data-fullname="str.lower()" data-group="Регистр" data-words="маленькие строчные"><summary class="cardhead"><span class="method"><strong>lower()</strong><span class="badge str">str</span></span><span class="short">Переводит буквы в нижний регистр.</span><span class="toggle" aria-hidden="true"></span></summary><div class="body"><div class="signature"><code>text.lower()</code><small>→ str</small></div><div class="example"><div class="pane"><span class="label">Пример · Python</span><pre><code>print(&quot;PyThOn 3&quot;.lower())</code></pre></div><div class="pane out"><span class="label">Вывод</span><pre>python 3</pre></div></div><p class="tip"><strong>На заметку.</strong> Удобно перед сравнением команд пользователя. Чтобы сохранить результат, присвой его переменной.</p></div></details>
 <details class="card" data-kind="str" data-fullname="str.upper()" data-group="Регистр" data-words="большие заглавные"><summary class="cardhead"><span class="method"><strong>upper()</strong><span class="badge str">str</span></span><span class="short">Переводит буквы в верхний регистр.</span><span class="toggle" aria-hidden="true"></span></summary><div class="body"><div class="signature"><code>text.upper()</code><small>→ str</small></div><div class="example"><div class="pane"><span class="label">Пример · Python</span><pre><code>print(&quot;рейс 42&quot;.upper())</code></pre></div><div class="pane out"><span class="label">Вывод</span><pre>РЕЙС 42</pre></div></div><p class="tip"><strong>На заметку.</strong> Цифры, пробелы и знаки препинания сохраняются.</p></div></details>
@@ -82,8 +105,648 @@ b = a.copy()
 b.append(3)
 print(a)
 print(b)</code></pre></div><div class="pane out"><span class="label">Вывод</span><pre>[1, 2]
-[1, 2, 3]</pre></div></div><p class="tip"><strong>На заметку.</strong> Верхний уровень списка независим. Если элементы сами являются списками, копия и оригинал по-прежнему ссылаются на те же вложенные списки.</p></div></details></div><div id="empty" class="empty" hidden>По этому запросу методов не найдено.<button type="button" id="reset">Сбросить фильтры</button></div></section></div></main>
-<footer><div class="wrap"><span>Методика · Справочник по программе курса</span><nav aria-label="Источники"><a href="https://stepik.org/course/58852">Программа курса ↗</a><a href="https://docs.python.org/3/library/stdtypes.html#string-methods">Строки в Python ↗</a><a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Списки в Python ↗</a></nav></div></footer>
+[1, 2, 3]</pre></div></div><p class="tip"><strong>На заметку.</strong> Верхний уровень списка независим. Если элементы сами являются списками, копия и оригинал по-прежнему ссылаются на те же вложенные списки.</p></div></details>
+<details class="card" data-kind="random" data-fullname="random.randint()" data-group="Случайные числа" data-words="рандом случайный кубик число диапазон целое">
+  <summary class="cardhead">
+    <span class="method"><strong>random.randint()</strong><span class="badge random">функция</span></span>
+    <span class="short">Выбирает целое число от a до b включительно.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.randint(a, b)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+print(random.randint(1, 6))</code></pre></div>
+      <div class="pane out"><span class="label">Возможный вывод</span><pre>5</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Так можно имитировать бросок кубика. Выпасть может и 1, и 6. Если a больше b, возникнет ValueError.</p>
+  </div>
+</details>
+<details class="card" data-kind="random" data-fullname="random.randrange()" data-group="Случайные числа" data-words="рандом случайный шаг чётное диапазон">
+  <summary class="cardhead">
+    <span class="method"><strong>random.randrange()</strong><span class="badge random">функция</span></span>
+    <span class="short">Берёт случайное число из диапазона range(). Правая граница исключена.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.randrange(start, stop[, step])</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+print(random.randrange(2, 11, 2))</code></pre></div>
+      <div class="pane out"><span class="label">Возможный вывод</span><pre>8</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Возможны 2, 4, 6, 8 и 10. Для выбора числа от 0 до 9 достаточно random.randrange(10). Пустой диапазон вызовет ValueError.</p>
+  </div>
+</details>
+<details class="card" data-kind="random" data-fullname="random.random()" data-group="Случайные числа" data-words="рандом случайный вероятность шанс проценты">
+  <summary class="cardhead">
+    <span class="method"><strong>random.random()</strong><span class="badge random">функция</span></span>
+    <span class="short">Возвращает случайное число от 0.0 включительно до 1.0 исключительно.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.random()</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+if random.random() &lt; 0.25:
+    print(&quot;Бонус!&quot;)
+else:
+    print(&quot;Обычный ход&quot;)</code></pre></div>
+      <div class="pane out"><span class="label">Возможный вывод</span><pre>Обычный ход</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Порог 0.25 даёт шанс 25% при каждом запуске. За четыре хода бонус может выпасть несколько раз или ни разу.</p>
+  </div>
+</details>
+<details class="card" data-kind="random" data-fullname="random.uniform()" data-group="Случайные числа" data-words="рандом случайный дробное число">
+  <summary class="cardhead">
+    <span class="method"><strong>random.uniform()</strong><span class="badge random">функция</span></span>
+    <span class="short">Выбирает случайное вещественное число между двумя границами.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.uniform(a, b)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+speed = random.uniform(1.5, 3.5)
+print(round(speed, 2))</code></pre></div>
+      <div class="pane out"><span class="label">Возможный вывод</span><pre>3.42</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Здесь round() округляет скорость до сотых. Из-за округления чисел с плавающей точкой граница b иногда тоже выпадает.</p>
+  </div>
+</details>
+<details class="card" data-kind="random" data-fullname="random.choice()" data-group="Случайный выбор" data-words="рандом случайный выбрать один слово буква">
+  <summary class="cardhead">
+    <span class="method"><strong>random.choice()</strong><span class="badge random">функция</span></span>
+    <span class="short">Возвращает один случайный элемент непустой последовательности.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.choice(seq)</code><small>→ элемент</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+pets = [&quot;кот&quot;, &quot;пёс&quot;, &quot;ёж&quot;]
+print(random.choice(pets))</code></pre></div>
+      <div class="pane out"><span class="label">Возможный вывод</span><pre>пёс</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Можно передать строку и получить один символ. При выборе из пустой последовательности возникнет IndexError.</p>
+  </div>
+</details>
+<details class="card" data-kind="random" data-fullname="random.choices()" data-group="Случайный выбор" data-words="рандом случайный веса вероятность с повторениями выбрать несколько">
+  <summary class="cardhead">
+    <span class="method"><strong>random.choices()</strong><span class="badge random">функция</span></span>
+    <span class="short">Делает k выборов с возвращением. Элементы могут повторяться.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.choices(population, weights=None, *, cum_weights=None, k=1)</code><small>→ list</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+items = [&quot;монета&quot;, &quot;кристалл&quot;]
+print(random.choices(items, weights=[3, 1], k=4))</code></pre></div>
+      <div class="pane out"><span class="label">Возможный вывод</span><pre>[&#x27;монета&#x27;, &#x27;монета&#x27;, &#x27;монета&#x27;, &#x27;монета&#x27;]</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> На каждом шаге шанс монеты равен 3/4. Даже при k=1 получишь список. Для одного элемента удобнее choice().</p>
+  </div>
+</details>
+<details class="card" data-kind="random" data-fullname="random.sample()" data-group="Случайный выбор" data-words="рандом случайный без повторений выбрать несколько выборка">
+  <summary class="cardhead">
+    <span class="method"><strong>random.sample()</strong><span class="badge random">функция</span></span>
+    <span class="short">Выбирает k позиций без повторного выбора одной и той же позиции.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.sample(population, k, *, counts=None)</code><small>→ list</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+players = [&quot;Ира&quot;, &quot;Макс&quot;, &quot;Лев&quot;, &quot;Майя&quot;]
+print(random.sample(players, 2))</code></pre></div>
+      <div class="pane out"><span class="label">Возможный вывод</span><pre>[&#x27;Ира&#x27;, &#x27;Майя&#x27;]</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Исходный список сохраняет порядок. Если в нём два одинаковых имени, в результате могут оказаться оба. Если k больше длины списка и counts не указан, возникнет ValueError.</p>
+  </div>
+</details>
+<details class="card" data-kind="random" data-fullname="random.shuffle()" data-group="Случайный выбор" data-words="рандом случайный перемешать порядок">
+  <summary class="cardhead">
+    <span class="method"><strong>random.shuffle()</strong><span class="badge random">функция</span></span>
+    <span class="short">Перемешивает элементы списка на месте.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.shuffle(x)</code><small>→ None</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+cards = [1, 2, 3, 4, 5]
+result = random.shuffle(cards)
+print(result)
+print(cards)</code></pre></div>
+      <div class="pane out"><span class="label">Возможный вывод</span><pre>None
+[1, 3, 2, 5, 4]</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Печатай сам список cards. Если нужен и исходный порядок, сначала создай копию через cards.copy().</p>
+  </div>
+</details>
+<details class="card" data-kind="random" data-fullname="random.seed()" data-group="Повторяемость" data-words="рандом случайный сид повторить последовательность">
+  <summary class="cardhead">
+    <span class="method"><strong>random.seed()</strong><span class="badge random">функция</span></span>
+    <span class="short">Задаёт начальное состояние генератора случайных чисел.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>random.seed(a=None, version=2)</code><small>→ None</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import random
+
+random.seed(42)
+print(random.randint(1, 100))
+random.seed(42)
+print(random.randint(1, 100))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>82
+82</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> При повторной установке одного и того же начального значения последовательность воспроизводится в той же версии Python. Для отладки игры обычно достаточно одного вызова в начале программы.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.sqrt()" data-group="Корни и степени" data-words="математика матем корень квадрат">
+  <summary class="cardhead">
+    <span class="method"><strong>math.sqrt()</strong><span class="badge math">функция</span></span>
+    <span class="short">Вычисляет квадратный корень неотрицательного числа.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.sqrt(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.sqrt(81))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>9.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Даже для точного корня вернётся число с точкой. Отрицательный аргумент вызовет ValueError.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.isqrt()" data-group="Корни и степени" data-words="математика матем корень">
+  <summary class="cardhead">
+    <span class="method"><strong>math.isqrt()</strong><span class="badge math">функция</span></span>
+    <span class="short">Находит целую часть квадратного корня неотрицательного целого числа.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.isqrt(n)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.isqrt(29))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>5</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> 5² = 25, а 6² = 36. Поэтому наибольшее целое число, квадрат которого не превышает 29, равно 5.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.pow()" data-group="Корни и степени" data-words="математика матем степень возвести">
+  <summary class="cardhead">
+    <span class="method"><strong>math.pow()</strong><span class="badge math">функция</span></span>
+    <span class="short">Возводит x в степень y и возвращает вещественное число.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.pow(x, y)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.pow(2, 10))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>1024.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Для целого результата с целыми числами и неотрицательной степенью удобно написать 2 ** 10. Получится 1024.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.exp()" data-group="Корни и степени" data-words="математика матем экспонента">
+  <summary class="cardhead">
+    <span class="method"><strong>math.exp()</strong><span class="badge math">функция</span></span>
+    <span class="short">Вычисляет e в степени x.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.exp(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(round(math.exp(2), 3))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>7.389</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Основание e примерно равно 2.71828. Обратная операция для положительного числа — math.log().</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.ceil()" data-group="Округление и модуль" data-words="математика матем округлить потолок">
+  <summary class="cardhead">
+    <span class="method"><strong>math.ceil()</strong><span class="badge math">функция</span></span>
+    <span class="short">Округляет вверх до ближайшего целого.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.ceil(x)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.ceil(17 / 5), math.ceil(-2.7))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>4 -2</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Для 17 человек нужно 4 машины по 5 мест. У отрицательных чисел вверх означает в сторону большего значения, поэтому −2.7 переходит в −2.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.floor()" data-group="Округление и модуль" data-words="математика матем округлить пол">
+  <summary class="cardhead">
+    <span class="method"><strong>math.floor()</strong><span class="badge math">функция</span></span>
+    <span class="short">Округляет вниз до ближайшего целого.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.floor(x)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.floor(2.7), math.floor(-2.7))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>2 -3</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Вниз означает в сторону меньшего значения. Для −2.7 это −3. Вызов int(-2.7) дал бы −2.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.trunc()" data-group="Округление и модуль" data-words="математика матем округлить отсечь">
+  <summary class="cardhead">
+    <span class="method"><strong>math.trunc()</strong><span class="badge math">функция</span></span>
+    <span class="short">Отбрасывает дробную часть, двигаясь к нулю.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.trunc(x)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.trunc(2.7), math.trunc(-2.7))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>2 -2</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Для обычных вещественных чисел так же работает int(). Сравни второй результат с math.floor(-2.7).</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.fabs()" data-group="Округление и модуль" data-words="математика матем модуль знак">
+  <summary class="cardhead">
+    <span class="method"><strong>math.fabs()</strong><span class="badge math">функция</span></span>
+    <span class="short">Возвращает абсолютное значение числа в виде float.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.fabs(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.fabs(-12))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>12.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Для целого x функция abs(x) сохранит целый тип результата. Обе функции дают расстояние от числа до нуля.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.log()" data-group="Логарифмы" data-words="математика матем логарифм ln">
+  <summary class="cardhead">
+    <span class="method"><strong>math.log()</strong><span class="badge math">функция</span></span>
+    <span class="short">Считает натуральный логарифм или логарифм по указанному основанию.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.log(x[, base])</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.log(81, 3))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>4.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Ответ равен 4, потому что 3⁴ = 81. x и основание должны быть положительными, а основание должно отличаться от 1. Без второго аргумента основание равно e.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.log2()" data-group="Логарифмы" data-words="математика матем двоичный логарифм">
+  <summary class="cardhead">
+    <span class="method"><strong>math.log2()</strong><span class="badge math">функция</span></span>
+    <span class="short">Находит логарифм положительного числа по основанию 2.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.log2(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.log2(64))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>6.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Спрашиваем, в какую степень нужно возвести 2, чтобы получить 64. Ответ равен 6.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.log10()" data-group="Логарифмы" data-words="математика матем десятичный логарифм">
+  <summary class="cardhead">
+    <span class="method"><strong>math.log10()</strong><span class="badge math">функция</span></span>
+    <span class="short">Находит логарифм положительного числа по основанию 10.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.log10(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.log10(1000))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>3.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Десять в третьей степени даёт тысячу. При x = 0 возникнет ValueError.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.factorial()" data-group="Целые числа и комбинаторика" data-words="математика матем факториал перестановки">
+  <summary class="cardhead">
+    <span class="method"><strong>math.factorial()</strong><span class="badge math">функция</span></span>
+    <span class="short">Находит факториал неотрицательного целого числа.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.factorial(n)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.factorial(5))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>120</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> 5! = 1 × 2 × 3 × 4 × 5. По определению 0! = 1. Факториал помогает посчитать способы расставить n разных книг на полке.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.gcd()" data-group="Целые числа и комбинаторика" data-words="математика матем нод дробь">
+  <summary class="cardhead">
+    <span class="method"><strong>math.gcd()</strong><span class="badge math">функция</span></span>
+    <span class="short">Находит наибольший общий делитель целых чисел.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.gcd(*integers)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.gcd(18, 24))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>6</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Чтобы сократить дробь 18/24, раздели числитель и знаменатель на 6. Получится 3/4.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.lcm()" data-group="Целые числа и комбинаторика" data-words="математика матем нок кратное">
+  <summary class="cardhead">
+    <span class="method"><strong>math.lcm()</strong><span class="badge math">функция</span></span>
+    <span class="short">Находит наименьшее общее кратное целых чисел.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.lcm(*integers)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.lcm(6, 8))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>24</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Если два таймера сработали вместе и повторяют сигнал каждые 6 и 8 минут, следующий общий сигнал прозвучит через 24 минуты.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.comb()" data-group="Целые числа и комбинаторика" data-words="математика матем сочетания комбинации">
+  <summary class="cardhead">
+    <span class="method"><strong>math.comb()</strong><span class="badge math">функция</span></span>
+    <span class="short">Считает, сколькими способами можно выбрать k предметов из n без учёта порядка.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.comb(n, k)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.comb(5, 2))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>10</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Из пяти игроков выбираем двух в команду. Пары «Аня и Лев» и «Лев и Аня» обозначают одну команду.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.perm()" data-group="Целые числа и комбинаторика" data-words="математика матем размещения перестановки">
+  <summary class="cardhead">
+    <span class="method"><strong>math.perm()</strong><span class="badge math">функция</span></span>
+    <span class="short">Считает способы выбрать k предметов из n с учётом порядка.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.perm(n, k=None)</code><small>→ int</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.perm(5, 2))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>20</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Из пяти игроков выбираем капитана и его заместителя. Если поменять их ролями, получится другой вариант. При пропуске k берутся все n предметов.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.hypot()" data-group="Геометрия и углы" data-words="математика матем гипотенуза расстояние">
+  <summary class="cardhead">
+    <span class="method"><strong>math.hypot()</strong><span class="badge math">функция</span></span>
+    <span class="short">Находит длину гипотенузы по катетам или длину вектора по координатам.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.hypot(*coordinates)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.hypot(3, 4))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>5.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> По теореме Пифагора результат равен квадратному корню из 3² + 4². Можно передать и три координаты.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.dist()" data-group="Геометрия и углы" data-words="математика матем длина отрезок">
+  <summary class="cardhead">
+    <span class="method"><strong>math.dist()</strong><span class="badge math">функция</span></span>
+    <span class="short">Считает расстояние по прямой между двумя точками.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.dist(p, q)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.dist((1, 2), (4, 6)))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>5.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> У обеих точек должно быть одинаковое число координат. В этом примере разности по осям равны 3 и 4.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.radians()" data-group="Геометрия и углы" data-words="математика матем угол">
+  <summary class="cardhead">
+    <span class="method"><strong>math.radians()</strong><span class="badge math">функция</span></span>
+    <span class="short">Переводит градусы в радианы.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.radians(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.radians(180))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>3.141592653589793</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Перед вызовом sin(), cos() или tan() переведи угол из градусов в радианы. 180° соответствуют π радианам.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.degrees()" data-group="Геометрия и углы" data-words="математика матем угол">
+  <summary class="cardhead">
+    <span class="method"><strong>math.degrees()</strong><span class="badge math">функция</span></span>
+    <span class="short">Переводит радианы в градусы.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.degrees(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.degrees(math.pi / 2))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>90.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Половина π радиан соответствует прямому углу. Эту функцию удобно сочетать с asin(), acos() и atan().</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.sin()" data-group="Тригонометрия" data-words="математика матем угол градусы">
+  <summary class="cardhead">
+    <span class="method"><strong>math.sin()</strong><span class="badge math">функция</span></span>
+    <span class="short">Вычисляет синус угла в радианах.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.sin(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(round(math.sin(math.radians(30)), 6))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>0.5</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Сначала переводим 30° в радианы, затем вычисляем синус. Внешний round() помогает убрать погрешность в последних знаках.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.cos()" data-group="Тригонометрия" data-words="математика матем угол градусы">
+  <summary class="cardhead">
+    <span class="method"><strong>math.cos()</strong><span class="badge math">функция</span></span>
+    <span class="short">Вычисляет косинус угла в радианах.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.cos(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(round(math.cos(math.radians(60)), 6))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>0.5</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Сначала переводим 60° в радианы, затем вычисляем косинус. Внешний round() помогает убрать погрешность в последних знаках.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.tan()" data-group="Тригонометрия" data-words="математика матем угол градусы">
+  <summary class="cardhead">
+    <span class="method"><strong>math.tan()</strong><span class="badge math">функция</span></span>
+    <span class="short">Вычисляет тангенс угла в радианах.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.tan(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(round(math.tan(math.radians(45)), 6))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>1.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Сначала переводим 45° в радианы, затем вычисляем тангенс. Внешний round() помогает убрать погрешность в последних знаках. Для 90° тангенс не определён.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.asin()" data-group="Тригонометрия" data-words="математика матем угол градусы">
+  <summary class="cardhead">
+    <span class="method"><strong>math.asin()</strong><span class="badge math">функция</span></span>
+    <span class="short">Возвращает арксинус числа в радианах.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.asin(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(round(math.degrees(math.asin(0.5)), 6))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>30.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Аргумент должен лежать в пределах от −1 до 1 включительно. В примере переводим найденный угол в градусы и округляем результат.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.acos()" data-group="Тригонометрия" data-words="математика матем угол градусы">
+  <summary class="cardhead">
+    <span class="method"><strong>math.acos()</strong><span class="badge math">функция</span></span>
+    <span class="short">Возвращает арккосинус числа в радианах.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.acos(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(round(math.degrees(math.acos(0.5)), 6))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>60.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Аргумент должен лежать в пределах от −1 до 1 включительно. В примере переводим найденный угол в градусы и округляем результат.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.atan()" data-group="Тригонометрия" data-words="математика матем угол градусы">
+  <summary class="cardhead">
+    <span class="method"><strong>math.atan()</strong><span class="badge math">функция</span></span>
+    <span class="short">Возвращает арктангенс числа в радианах.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.atan(x)</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(round(math.degrees(math.atan(1)), 6))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>45.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Можно передать любое конечное вещественное число. В примере переводим найденный угол в градусы и округляем результат.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.pi" data-group="Константы" data-words="математика матем пи площадь круг">
+  <summary class="cardhead">
+    <span class="method"><strong>math.pi</strong><span class="badge math">константа</span></span>
+    <span class="short">Число π — отношение длины окружности к её диаметру.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.pi</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(round(math.pi * 3 ** 2, 2))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>28.27</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Здесь вычисляем площадь круга радиуса 3 по формуле πr². Константы пишутся без круглых скобок.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.e" data-group="Константы" data-words="математика матем эйлер число е">
+  <summary class="cardhead">
+    <span class="method"><strong>math.e</strong><span class="badge math">константа</span></span>
+    <span class="short">Число e — основание натурального логарифма.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.e</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.e)</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>2.718281828459045</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Значение примерно равно 2.71828. Для вычисления e в степени x есть функция math.exp(x).</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.tau" data-group="Константы" data-words="математика матем тау окружность">
+  <summary class="cardhead">
+    <span class="method"><strong>math.tau</strong><span class="badge math">константа</span></span>
+    <span class="short">Полный оборот в радианах, равный 2π.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.tau</code><small>→ float</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.degrees(math.tau))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>360.0</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Длину окружности радиуса r можно записать как math.tau * r.</p>
+  </div>
+</details>
+<details class="card" data-kind="math" data-fullname="math.isclose()" data-group="Сравнение чисел" data-words="математика матем точность равны погрешность">
+  <summary class="cardhead">
+    <span class="method"><strong>math.isclose()</strong><span class="badge math">функция</span></span>
+    <span class="short">Проверяет, достаточно ли близки два числа с учётом погрешности.</span><span class="toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <div class="signature"><code>math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)</code><small>→ bool</small></div>
+    <div class="example">
+      <div class="pane"><span class="label">Пример · Python</span><pre><code>import math
+
+print(math.isclose(0.1 + 0.2, 0.3))</code></pre></div>
+      <div class="pane out"><span class="label">Вывод</span><pre>True</pre></div>
+    </div>
+    <p class="tip"><strong>На заметку.</strong> Десятичные дроби могут храниться приближённо. При сравнении с нулём задай абсолютный допуск, например abs_tol=1e-9.</p>
+  </div>
+</details>
+</div><div id="empty" class="empty" hidden>В этом разделе совпадений нет.<button type="button" id="reset">Сбросить фильтры</button></div></section></div></main>
+<footer><div class="wrap"><span>Методика · Справочник по программе курса</span><nav aria-label="Источники"><a href="https://stepik.org/course/58852">Программа курса ↗</a><a href="https://docs.python.org/3/library/stdtypes.html#string-methods">Строки в Python ↗</a><a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Списки в Python ↗</a><a href="https://docs.python.org/3/library/random.html">random ↗</a><a href="https://docs.python.org/3/library/math.html">math ↗</a></nav></div></footer>
 <script>
 const cards = [...document.querySelectorAll('.card')];
 const buttons = [...document.querySelectorAll('.types button')];
@@ -95,27 +758,38 @@ function normalize(value) { return value.toLowerCase().replaceAll('ё', 'е').tr
 const searchText = cards.map(card => normalize([card.dataset.fullname, card.dataset.words, card.dataset.group, card.textContent].join(' ')));
 function filterCards() {
   const tokens = normalize(query.value).split(/\s+/).filter(Boolean);
+  const typed = normalize(query.value).replace(/\(\)$/, '');
+  const exact = cards.some(card => card.dataset.fullname.replace(/\(\)$/, '') === typed);
   let count = 0;
   cards.forEach((card, index) => {
     const visible = (kind === 'all' || card.dataset.kind === kind) &&
       (!group.value || card.dataset.group === group.value) &&
-      tokens.every(token => searchText[index].includes(token));
+      (exact ? card.dataset.fullname.replace(/\(\)$/, '') === typed :
+        tokens.every(token => searchText[index].includes(token)));
     card.hidden = !visible;
     if (visible) count++;
   });
-  document.querySelector('#status').textContent = 'Найдено методов: ' + count;
+  document.querySelector('#status').textContent = 'Найдено карточек: ' + count;
   document.querySelector('#empty').hidden = count !== 0;
 }
 function selectType(value) {
   kind = value;
+  document.querySelector('#random-note').hidden = kind !== 'random';
+  document.querySelector('#math-note').hidden = kind !== 'math';
   buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.kind === kind)));
   const available = new Set(cards.filter(card => kind === 'all' || card.dataset.kind === kind).map(card => card.dataset.group));
   if (!available.has(group.value)) group.value = '';
   groups.forEach(option => { option.disabled = !available.has(option.value); option.hidden = option.disabled; });
   filterCards();
+  const firstVisible = cards.find(card => !card.hidden);
+  if (firstVisible) firstVisible.open = true;
 }
 buttons.forEach(button => button.addEventListener('click', () => selectType(button.dataset.kind)));
-query.addEventListener('input', filterCards);
+query.addEventListener('input', () => {
+  filterCards();
+  const matches = cards.filter(card => !card.hidden);
+  if (matches.length === 1) matches[0].open = true;
+});
 group.addEventListener('change', filterCards);
 document.querySelector('#reset').addEventListener('click', () => { query.value = ''; group.value = ''; selectType('all'); query.focus(); });
 </script></body></html>
